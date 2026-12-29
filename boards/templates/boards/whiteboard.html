@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IDOY (It depend on you)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Reddit+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'boards/css/whiteboard.css' %}">
+  <script type="module" src="{% static 'boards/js/main.js' %}"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<div class="dot-paper relative h-dvh w-full overflow-hidden">
+  <canvas id="board-canvas" class="absolute inset-0 h-full w-full touch-none cursor-crosshair" aria-label="Drawing canvas"></canvas>
+
+  <div id="empty-state" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-gutter-sm px-gutter-xl pb-24 md:pb-0">
+    <svg width="56" height="20" viewBox="0 0 56 20" fill="none" aria-hidden="true"><path d="M4 14C12 4 20 16 28 8C36 2 44 15 52 6" stroke="#E86A52" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="6" r="2.5" fill="#115E67"/></svg>
+    <h1 class="max-w-xs text-balance text-center font-display text-2xl font-bold md:max-w-none md:text-display-lg">Pick a pen and start drawing</h1>
+  </div>
+
+  <header class="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between gap-gutter-sm p-gutter-lg md:p-edge-inset">
+    <div class="desk-shadow pointer-events-auto flex min-h-touch-target items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest px-gutter-lg">
+      <span class="inline-flex size-7 items-center justify-center rounded-full bg-light-primary" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="4.5" cy="4.5" r="1.5" fill="#FFF"/><circle cx="11.5" cy="4.5" r="1.5" fill="#FC7960"/><circle cx="4.5" cy="11.5" r="1.5" fill="#93D5DF"/><circle cx="11.5" cy="11.5" r="1.5" fill="#FFF"/></svg></span>
+      <span class="font-label text-label-md text-light-on-surface-variant max-md:hidden">IDOY</span>
+      <span class="h-4 w-px bg-light-outline-variant/60 max-md:hidden"></span>
+      <input type="text" value="Untitled Board" aria-label="Board name" class="font-title text-title-md w-28 md:w-44 border-0 bg-transparent p-0">
+    </div>
+    <button id="save-board-btn" class="desk-shadow pointer-events-auto min-h-touch-target cursor-pointer rounded-full bg-light-primary px-gutter-xl font-label text-label-lg text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_check</span> Save</button>
+  </header>
+
+  <aside aria-label="Drawing tools" class="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col-reverse items-center gap-gutter-md p-gutter-lg md:inset-x-auto md:bottom-auto md:left-edge-inset md:top-1/2 md:-translate-y-1/2 md:flex-row md:gap-gutter-xl md:p-0">
+    <nav id="tools" class="desk-shadow pointer-events-auto flex w-full max-w-sm justify-around rounded-xl md:w-auto md:max-w-none md:flex-col md:justify-start md:gap-gutter-sm bg-light-surface-container-low p-gutter-sm
+      *:size-12 *:cursor-pointer *:rounded-md *:border *:border-light-outline-variant *:bg-light-surface-container-lowest *:text-2xl *:transition *:duration-tool-slide *:ease-tool-slide
+      max-md:[&>[aria-pressed=true]]:-translate-y-2.5 md:[&>[aria-pressed=true]]:translate-x-3.5 [&>[aria-pressed=true]]:border-2 [&>[aria-pressed=true]]:border-light-primary">
+      <button data-tool="marker" title="Marker" aria-label="Marker" aria-pressed="true"><svg class="mx-auto" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="9" y="10" width="10" height="14" rx="3" fill="#EFE7DD" stroke="#1F1B15" stroke-width="1.5"/><rect x="9" y="10" width="10" height="4" rx="1" fill="#115E67"/><path d="M11 10L12.5 5H15.5L17 10H11Z" fill="#FFFFFF" stroke="#1F1B15" stroke-width="1.5" stroke-linejoin="round"/><path id="marker-nib-tint" d="M12.5 5L13.2 2.8C13.4 2.3 14.6 2.3 14.8 2.8L15.5 5H12.5Z" fill="#115E67"/></svg></button>
+      <button data-tool="highlighter" title="Highlighter" aria-label="Highlighter" aria-pressed="false"><svg class="mx-auto" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="8" y="10" width="12" height="14" rx="3" fill="#FFF8F2" stroke="#1F1B15" stroke-width="1.5"/><rect x="8" y="13" width="12" height="6" fill="#FC7960" fill-opacity="0.35"/><path d="M10.5 10L11.5 6H16.5L17.5 10H10.5Z" fill="#EFE7DD" stroke="#1F1B15" stroke-width="1.5" stroke-linejoin="round"/><path id="highlighter-nib-tint" d="M12 6L12.5 3.5L16 2.5L16.5 6H12Z" fill="#E86A52"/></svg></button>
+      <button data-tool="eraser" title="Eraser" aria-label="Eraser" aria-pressed="false"><svg class="mx-auto" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="7" y="5" width="14" height="18" rx="3.5" fill="#FFEDE9" stroke="#1F1B15" stroke-width="1.5"/><rect x="7" y="13" width="14" height="10" rx="2.5" fill="#115E67" stroke="#1F1B15" stroke-width="1.5"/><line x1="10.5" y1="16.5" x2="17.5" y2="16.5" stroke="#93D5DF" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <button data-tool="text" title="Text" aria-label="Text" aria-pressed="false"><svg class="mx-auto" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="6" y="6" width="16" height="16" rx="4" fill="#FBF2E8" stroke="#1F1B15" stroke-width="1.5"/><path d="M10 10.5H18M14 10.5V18.5" stroke="#00454D" stroke-width="2.2" stroke-linecap="round"/><circle cx="19" cy="18" r="2" fill="#E86A52"/></svg></button>
+      <button data-tool="shapes" title="Shapes" aria-label="Shapes" aria-pressed="false"><svg class="mx-auto" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="5.5" y="9.5" width="11" height="11" rx="2.5" fill="#FBF2E8" stroke="#1F1B15" stroke-width="1.5"/><circle cx="17.5" cy="11" r="5" fill="#FFEDE9" stroke="#115E67" stroke-width="1.5"/><circle cx="17.5" cy="11" r="1.5" fill="#E86A52"/></svg></button>
+    </nav>
+
+    <div id="tray" class="desk-shadow pointer-events-auto flex flex-col gap-gutter-xs self-end rounded-lg bg-light-surface-container-lowest p-gutter-sm md:gap-gutter-md md:self-auto md:p-gutter-md
+      max-md:[&_span.px-gutter-xs]:hidden max-md:[&_[data-color]]:border-[12px] max-md:[&_[data-color]]:border-light-surface-container-lowest
+      [&_button]:size-11 [&_button]:cursor-pointer [&_button]:rounded-full [&_button[aria-pressed=true]]:ring-2 [&_button[aria-pressed=true]]:ring-light-primary">
+      <div id="shapes-row" hidden class="flex flex-col gap-gutter-xs"><span class="px-gutter-xs text-label-md text-light-on-surface-variant">Shapes</span>
+      <div class="flex gap-gutter-xs">
+        <button data-shape="rectangle" aria-label="Rectangle" aria-pressed="true"><svg class="mx-auto" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="11" rx="2"/></svg></button>
+        <button data-shape="circle" aria-label="Circle" aria-pressed="false"><svg class="mx-auto" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg></button>
+        <button data-shape="line" aria-label="Line" aria-pressed="false"><svg class="mx-auto" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16L16 4"/></svg></button>
+        <button data-shape="arrow" aria-label="Arrow" aria-pressed="false"><svg class="mx-auto" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16L15.5 4.5M9.5 4.5H15.5V10.5"/></svg></button>
+      </div><div class="h-px bg-light-outline-variant/40"></div></div>
+      <div id="color-row" class="flex flex-col gap-gutter-xs"><span class="px-gutter-xs text-label-md text-light-on-surface-variant">Ink color</span>
+      <div class="flex justify-center gap-gutter-xs md:gap-gutter-sm">
+        <button data-color="#1F1B15" aria-label="Charcoal" aria-pressed="false" class="bg-ink-charcoal"></button>
+        <button data-color="#115E67" aria-label="Teal" aria-pressed="true" class="bg-ink-teal"></button>
+        <button data-color="#E86A52" aria-label="Coral" aria-pressed="false" class="bg-ink-coral"></button>
+        <button data-color="#D9822B" aria-label="Amber" aria-pressed="false" class="bg-ink-amber"></button>
+        <button data-color="#6B4C7A" aria-label="Plum" aria-pressed="false" class="bg-ink-plum"></button>
+      </div><div class="h-px bg-light-outline-variant/40"></div></div>
+      <div id="size-row" class="flex flex-col gap-gutter-xs"><span class="px-gutter-xs text-label-md text-light-on-surface-variant">Thickness</span>
+      <div class="flex justify-center gap-gutter-xs md:gap-gutter-sm">
+        <button data-size="3" aria-pressed="false" aria-label="Fine thickness"><span class="mx-auto block size-2 rounded-full bg-light-on-surface"></span></button>
+        <button data-size="6" aria-pressed="true" aria-label="Medium thickness"><span class="mx-auto block size-3.5 rounded-full bg-light-on-surface"></span></button>
+        <button data-size="12" aria-pressed="false" aria-label="Bold thickness"><span class="mx-auto block size-5 rounded-full bg-light-on-surface"></span></button>
+      </div></div>
+    </div>
+  </aside>
+
+  <div class="desk-shadow absolute top-20 left-gutter-lg md:top-auto md:bottom-edge-inset md:left-edge-inset flex gap-gutter-xs rounded-full bg-light-surface-container-lowest p-gutter-xs *:min-h-touch-target *:cursor-pointer *:rounded-full *:px-gutter-md *:disabled:opacity-40">
+    <button id="undo-btn" aria-label="Undo"><span class="material-symbols-outlined text-title-md" aria-hidden="true">undo</span></button>
+    <button id="redo-btn" aria-label="Redo"><span class="material-symbols-outlined text-title-md" aria-hidden="true">redo</span></button>
+  </div>
+</div>
+</body>
+</html>
