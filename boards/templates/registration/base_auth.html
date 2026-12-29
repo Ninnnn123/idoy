@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IDOY — {% block title %}{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Reddit+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'boards/css/whiteboard.css' %}">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+<div class="dot-paper flex min-h-dvh flex-col p-gutter-lg md:p-edge-inset">
+  <header>
+    <a href="{% url 'whiteboard' %}" class="desk-shadow inline-flex min-h-touch-target items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest pl-gutter-md pr-gutter-lg">
+      <span class="inline-flex size-7 items-center justify-center rounded-full bg-light-primary" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="4.5" cy="4.5" r="1.5" fill="#FFF"/><circle cx="11.5" cy="4.5" r="1.5" fill="#FC7960"/><circle cx="4.5" cy="11.5" r="1.5" fill="#93D5DF"/><circle cx="11.5" cy="11.5" r="1.5" fill="#FFF"/></svg>
+      </span>
+      <span class="font-title text-title-md">IDOY</span>
+    </a>
+  </header>
+
+  <main class="flex flex-1 items-center justify-center py-gutter-xl">
+    <section class="desk-shadow flex w-full max-w-md flex-col gap-gutter-lg rounded-xl border border-light-outline-variant/50 bg-light-surface-container-lowest p-gutter-xl">
+      <div class="text-center">
+        <h1 class="font-headline text-headline-md">{% block heading %}{% endblock %}</h1>
+        <p class="text-body-md text-light-on-surface-variant">{% block intro %}{% endblock %}</p>
+      </div>
+
+      {% if form.errors %}
+      <div role="alert" class="rounded-md bg-light-error-container p-gutter-md text-body-md text-light-on-error-container">
+        {% for errors in form.errors.values %}{% for error in errors %}<p>{{ error }}</p>{% endfor %}{% endfor %}
+      </div>
+      {% endif %}
+
+      <form method="post" class="flex flex-col gap-gutter-md
+        [&_label]:text-label-md [&_input]:mt-gutter-xs [&_input]:min-h-touch-target [&_input]:w-full [&_input]:rounded-md [&_input]:border-light-outline-variant [&_input]:bg-light-surface-container-low [&_input]:px-gutter-lg">
+        {% csrf_token %}
+        <label>Username
+          <input name="username" autocomplete="username" autocapitalize="none" value="{{ form.username.value|default_if_none:'' }}" required>
+        </label>
+        {% block passwords %}{% endblock %}
+        <button type="submit" class="min-h-touch-target w-full cursor-pointer rounded-full bg-light-primary font-label text-label-lg text-light-on-primary hover:bg-light-primary-container">{% block button %}{% endblock %}</button>
+      </form>
+
+      <div class="flex flex-col items-center gap-gutter-sm border-t border-light-outline-variant/40 pt-gutter-md text-center">
+        {% block switch %}{% endblock %}
+        <a href="{% url 'whiteboard' %}" class="font-label text-label-md text-light-secondary">Continue drawing without an account →</a>
+      </div>
+    </section>
+  </main>
+</div>
+<scriptsrc="/static/boards/js/auth.js"></scriptsrc>
+</body>
+</html>

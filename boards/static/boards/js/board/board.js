@@ -9,10 +9,10 @@ export const board = {
   editing: null,   // the text item being edited
 };
 
-try { board.items = JSON.parse(localStorage.getItem('dotdesk')) || []; } catch {}
+try { board.items = JSON.parse(localStorage.getItem('idoy')) || []; } catch {}
 
 export function store() {
-  try { localStorage.setItem('dotdesk', JSON.stringify(board.items)); } catch {}
+  try { localStorage.setItem('idoy', JSON.stringify(board.items)); } catch {}
 }
 
 export const snapshot = () => JSON.stringify(board.items);

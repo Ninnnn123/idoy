@@ -1,8 +1,8 @@
 // Starting point: connects the mouse, buttons and keyboard
-import { state, board, add, remember, store, snapshot, undo, redo } from './board.js';
-import { $, canvas, redraw, resize } from './draw.js';
-import { textAt, eraseText, openEditor, closeEditor, isEditing } from './text.js';
-import { savePNG } from './export.js';
+import { state, board, add, remember, store, snapshot, undo, redo } from './board/board.js';
+import { $, canvas, redraw, resize } from './board/draw.js';
+import { textAt, eraseText, openEditor, closeEditor, isEditing } from './board/text.js';
+import { savePNG } from './board/export.js';
 
 let drag = null;
 let beforeErase = null;

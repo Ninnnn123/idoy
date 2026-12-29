@@ -1,0 +1,27 @@
+{% extends "registration/base_auth.html" %}
+{% block title %}Sign up{% endblock %}
+{% block heading %}Create your desk account{% endblock %}
+{% block intro %}Save your boards and pick up where you left off.{% endblock %}
+{% block passwords %}
+  <div>
+    <label for="password1" class="text-label-md">Password</label>
+    <div class="relative">
+      <input id="password1" name="password1" type="password" autocomplete="new-password" class="pr-12!" required>
+      <button type="button" data-toggle-password="password1" aria-label="Show password" class="absolute bottom-0 right-1 min-h-touch-target min-w-touch-target cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+      </button>
+    </div>
+  </div>
+  <p class="text-label-md text-light-on-surface-variant">At least 8 characters, not only numbers, not a common password and not like your username.</p>
+  <div>
+    <label for="password2" class="text-label-md">Confirm password</label>
+    <div class="relative">
+      <input id="password2" name="password2" type="password" autocomplete="new-password" class="pr-12!" required>
+      <button type="button" data-toggle-password="password2" aria-label="Show password" class="absolute bottom-0 right-1 min-h-touch-target min-w-touch-target cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+      </button>
+    </div>
+  </div>
+{% endblock %}
+{% block button %}Sign up{% endblock %}
+{% block switch %}<a href="{% url 'login' %}" class="text-body-md text-light-primary">Already have an account? <strong class="underline">Sign in</strong></a>{% endblock %}

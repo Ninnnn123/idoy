@@ -2,6 +2,18 @@
 @plugin "@tailwindcss/forms";
 
 @theme {
+  --color-light-error: #BA1A1A;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-secondary: #A63A26;
+  --font-headline: "Nunito", sans-serif;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--font-weight: 700;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
   --color-accent: #E86A52;
   --color-accent-soft: #FFEDE9;
   --color-ink-charcoal: #1F1B15;

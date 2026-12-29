@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "watch": "tailwindcss -i ./boards/static/boards/css/input.css -o ./boards/static/boards/css/whiteboard.css --watch"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,18 @@
+{% extends "registration/base_auth.html" %}
+{% block title %}Sign in{% endblock %}
+{% block heading %}Welcome back to your desk{% endblock %}
+{% block intro %}Sign in with your username.{% endblock %}
+{% block passwords %}
+  <div>
+    <label for="password" class="text-label-md">Password</label>
+    <div class="relative">
+      <input id="password" name="password" type="password" autocomplete="current-password" class="pr-12!" required>
+      <button type="button" data-toggle-password="password" aria-label="Show password" class="absolute bottom-0 right-1 min-h-touch-target min-w-touch-target cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+      </button>
+    </div>
+  </div>
+  <input type="hidden" name="next" value="{{ next }}">
+{% endblock %}
+{% block button %}Sign in{% endblock %}
+{% block switch %}<a href="{% url 'signup' %}" class="text-body-md text-light-primary">New to IDOY? <strong class="underline">Sign up</strong></a>{% endblock %}
