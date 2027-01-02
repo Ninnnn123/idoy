@@ -6,12 +6,17 @@ from django.contrib.auth.forms import UserCreationForm
 from django.http import HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
+from .forms import EmailSignUpForm
 
 from .models import Board
 
 
 def whiteboard(request):
-    return render(request, "boards/whiteboard.html")
+    saved = None
+    if request.user.is_authenticated:
+        board = Board.objects.filter(owner=request.user).order_by("-updated_at").first()
+        saved = {"board": board_data(board) if board else None}
+    return render(request, "boards/whiteboard.html", {"saved": saved})
 
 
 def signup(request):

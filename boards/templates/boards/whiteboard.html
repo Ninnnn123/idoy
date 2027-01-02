@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IDOY (It depend on you)</title>
+  <title>IDOY Whiteboard</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Reddit+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'boards/css/whiteboard.css' %}">
@@ -24,10 +24,10 @@
       <span class="inline-flex size-7 items-center justify-center rounded-full bg-light-primary" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="4.5" cy="4.5" r="1.5" fill="#FFF"/><circle cx="11.5" cy="4.5" r="1.5" fill="#FC7960"/><circle cx="4.5" cy="11.5" r="1.5" fill="#93D5DF"/><circle cx="11.5" cy="11.5" r="1.5" fill="#FFF"/></svg></span>
       <span class="font-label text-label-md text-light-on-surface-variant max-md:hidden">IDOY</span>
       <span class="h-4 w-px bg-light-outline-variant/60 max-md:hidden"></span>
-      <input type="text" value="Untitled Board" aria-label="Board name" class="font-title text-title-md w-20 md:w-44 border-0 bg-transparent p-0">
+      <input id="board-title" type="text" value="Untitled Board" aria-label="Board name" class="font-title text-title-md w-20 md:w-44 border-0 bg-transparent p-0">
     </div>
-
     <div class="pointer-events-auto ml-auto flex items-center gap-gutter-sm">
+      <span id="save-status" class="text-label-md"></span>
       {% if user.is_authenticated %}
         <span class="text-label-md max-md:hidden">{{ user.username }}</span>
         <form method="post" action="{% url 'logout' %}">
@@ -38,8 +38,8 @@
         <a href="{% url 'login' %}" class="text-label-md">Sign in</a>
       {% endif %}
     </div>
-
     <button id="save-board-btn" class="desk-shadow pointer-events-auto min-h-touch-target cursor-pointer rounded-full bg-light-primary px-gutter-lg md:px-gutter-xl font-label text-label-lg text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_check</span> Save</button>
+    {{ saved|json_script:"board-data" }}
   </header>
 
   <aside aria-label="Drawing tools" class="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col-reverse items-center gap-gutter-md p-gutter-lg md:inset-x-auto md:bottom-auto md:left-edge-inset md:top-1/2 md:-translate-y-1/2 md:flex-row md:gap-gutter-xl md:p-0">
