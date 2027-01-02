@@ -1,7 +1,12 @@
 {% extends "registration/base_auth.html" %}
 {% block title %}Sign in{% endblock %}
 {% block heading %}Welcome back to your desk{% endblock %}
-{% block intro %}Sign in with your username.{% endblock %}
+{% block intro %}Sign in with your email.{% endblock %}
+{% block email %}
+  <label>Email
+    <input type="email" name="username" autocomplete="email" value="{{ form.username.value|default_if_none:'' }}" required>
+  </label>
+{% endblock %}
 {% block passwords %}
   <div>
     <label for="password" class="text-label-md">Password</label>

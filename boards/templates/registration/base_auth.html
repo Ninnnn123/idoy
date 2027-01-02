@@ -36,9 +36,7 @@
       <form method="post" class="flex flex-col gap-gutter-md
         [&_label]:text-label-md [&_input]:mt-gutter-xs [&_input]:min-h-touch-target [&_input]:w-full [&_input]:rounded-md [&_input]:border-light-outline-variant [&_input]:bg-light-surface-container-low [&_input]:px-gutter-lg">
         {% csrf_token %}
-        <label>Username
-          <input name="username" autocomplete="username" autocapitalize="none" value="{{ form.username.value|default_if_none:'' }}" required>
-        </label>
+        {% block email %}{% endblock %}
         {% block passwords %}{% endblock %}
         <button type="submit" class="min-h-touch-target w-full cursor-pointer rounded-full bg-light-primary font-label text-label-lg text-light-on-primary hover:bg-light-primary-container">{% block button %}{% endblock %}</button>
       </form>
@@ -50,6 +48,16 @@
     </section>
   </main>
 </div>
-<scriptsrc="/static/boards/js/auth.js"></scriptsrc>
+<script>
+  document.querySelectorAll('[data-toggle-password]').forEach(button => {
+    button.addEventListener('click', () => {
+      const input = document.getElementById(button.dataset.togglePassword);
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      button.firstElementChild.textContent = show ? 'visibility_off' : 'visibility';
+    });
+  });
+</script>
 </body>
 </html>

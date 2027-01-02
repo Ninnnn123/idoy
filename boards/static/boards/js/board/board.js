@@ -29,6 +29,23 @@ if (account?.board) {
   board.items = readLocal();
 }
 
+function askToKeep() {
+  const dialog = document.getElementById('guest-dialog');
+  return new Promise(resolve => {
+    dialog.addEventListener('close', () => resolve(dialog.returnValue === 'keep'), { once: true });
+    dialog.showModal();
+  });
+}
+
+let keptGuest = false;
+if (account && !account.board && board.items.length) {
+  keptGuest = await askToKeep();
+  if (!keptGuest) board.items = [];
+}
+if (!account?.board && (!account || keptGuest)) {
+  try { titleInput.value = localStorage.getItem('dotdesk-title') || titleInput.value; } catch {}
+}
+
 function setStatus(text) {
   if (statusText) statusText.textContent = text;
 }
@@ -61,8 +78,12 @@ async function saveToServer() {
     const firstSave = boardId === null;
     if (firstSave) boardId = (await post('/api/boards/', {})).id;
     await post(`/api/boards/${boardId}/`, { title: titleInput.value, items: board.items });
-    if (!account.board) {
-      try { localStorage.removeItem('dotdesk'); } catch {}
+    if (keptGuest) {
+      try {
+        localStorage.removeItem('dotdesk');
+        localStorage.removeItem('dotdesk-title');
+      } catch {}
+      keptGuest = false;
     }
     setStatus('Saved');
     saving = false;
@@ -84,7 +105,11 @@ if (account) {
   window.addEventListener('beforeunload', e => {
     if (dirty || saving) e.preventDefault();
   });
-  if (!account.board && board.items.length) scheduleSave();
+  if (!account.board) scheduleSave(0);
+} else {
+  titleInput.addEventListener('input', () => {
+    try { localStorage.setItem('dotdesk-title', titleInput.value); } catch {}
+  });
 }
 
 export const snapshot = () => JSON.stringify(board.items);

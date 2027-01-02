@@ -8,6 +8,7 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-black: #000;
     --spacing: 0.25rem;
     --container-xs: 20rem;
     --container-sm: 24rem;
@@ -42,6 +43,7 @@
     --color-light-surface: #FFF8F2;
     --color-light-surface-container-lowest: #FFFFFF;
     --color-light-surface-container-low: #FBF2E8;
+    --color-light-surface-container: #F5EDE3;
     --color-light-on-surface: #1F1B15;
     --color-light-on-surface-variant: #3F484A;
     --color-light-outline-variant: #BFC8CA;
@@ -259,8 +261,17 @@
   .left-gutter-lg {
     left: var(--spacing-gutter-lg);
   }
+  .m-auto {
+    margin: auto;
+  }
   .mx-auto {
     margin-inline: auto;
+  }
+  .mt-gutter-sm {
+    margin-top: var(--spacing-gutter-sm);
+  }
+  .mt-gutter-xl {
+    margin-top: var(--spacing-gutter-xl);
   }
   .ml-auto {
     margin-left: auto;
@@ -313,6 +324,9 @@
   }
   .w-20 {
     width: calc(var(--spacing) * 20);
+  }
+  .w-\[calc\(100\%-2rem\)\] {
+    width: calc(100% - 2rem);
   }
   .w-full {
     width: 100%;
@@ -367,6 +381,9 @@
   }
   .justify-center {
     justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
   }
   .gap-gutter-lg {
     gap: var(--spacing-gutter-lg);
@@ -647,9 +664,18 @@
     --tw-ease: var(--ease-tool-slide);
     transition-timing-function: var(--ease-tool-slide);
   }
+  .backdrop\:bg-black\/40::backdrop {
+    background-color: color-mix(in srgb, #000 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 40%, transparent);
+    }
+  }
   @media (hover: hover) {
     .hover\:bg-light-primary-container:hover {
       background-color: var(--color-light-primary-container);
+    }
+    .hover\:bg-light-surface-container:hover {
+      background-color: var(--color-light-surface-container);
     }
   }
   :is(.\*\:disabled\:opacity-40 > *):disabled {

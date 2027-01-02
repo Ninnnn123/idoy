@@ -29,7 +29,7 @@
     <div class="pointer-events-auto ml-auto flex items-center gap-gutter-sm">
       <span id="save-status" class="text-label-md"></span>
       {% if user.is_authenticated %}
-        <span class="text-label-md max-md:hidden">{{ user.username }}</span>
+        <span class="text-label-md max-md:hidden">{{ user.email }}</span>
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
           <button class="min-h-touch-target cursor-pointer px-gutter-sm text-label-md">Sign out</button>
@@ -85,5 +85,13 @@
     <button id="redo-btn" aria-label="Redo"><span class="material-symbols-outlined text-title-md" aria-hidden="true">redo</span></button>
   </div>
 </div>
+<dialog id="guest-dialog" aria-labelledby="guest-dialog-title" class="desk-shadow m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl bg-light-surface-container-lowest p-gutter-xl text-light-on-surface backdrop:bg-black/40">
+  <h2 id="guest-dialog-title" class="font-title text-title-md">Keep your drawing?</h2>
+  <p class="mt-gutter-sm text-light-on-surface-variant">Add the drawing you made as a guest to this account.</p>
+  <form method="dialog" class="mt-gutter-xl flex justify-end gap-gutter-sm">
+    <button value="blank" class="min-h-touch-target cursor-pointer rounded-full px-gutter-lg font-label text-label-lg hover:bg-light-surface-container">Start blank</button>
+    <button value="keep" autofocus class="min-h-touch-target cursor-pointer rounded-full bg-light-primary px-gutter-xl font-label text-label-lg text-light-on-primary">Keep drawing</button>
+  </form>
+</dialog>
 </body>
 </html>

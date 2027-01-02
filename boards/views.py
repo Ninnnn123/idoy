@@ -2,12 +2,11 @@ import json
 
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import UserCreationForm
 from django.http import HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
-from .forms import EmailSignUpForm
 
+from .forms import EmailSignUpForm
 from .models import Board
 
 
@@ -20,7 +19,7 @@ def whiteboard(request):
 
 
 def signup(request):
-    form = UserCreationForm(request.POST or None)
+    form = EmailSignUpForm(request.POST or None)
     if form.is_valid():
         login(request, form.save())
         return redirect("whiteboard")

@@ -2,6 +2,11 @@
 {% block title %}Sign up{% endblock %}
 {% block heading %}Create your desk account{% endblock %}
 {% block intro %}Save your boards and pick up where you left off.{% endblock %}
+{% block email %}
+  <label>Email
+    <input type="email" name="email" autocomplete="email" value="{{ form.email.value|default_if_none:'' }}" required>
+  </label>
+{% endblock %}
 {% block passwords %}
   <div>
     <label for="password1" class="text-label-md">Password</label>
@@ -12,7 +17,7 @@
       </button>
     </div>
   </div>
-  <p class="text-label-md text-light-on-surface-variant">At least 8 characters, not only numbers, not a common password and not like your username.</p>
+  <p class="text-label-md text-light-on-surface-variant">At least 8 characters, not only numbers, not a common password and not like your email.</p>
   <div>
     <label for="password2" class="text-label-md">Confirm password</label>
     <div class="relative">

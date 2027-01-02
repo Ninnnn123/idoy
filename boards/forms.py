@@ -1,16 +1,15 @@
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
-from django.core.validators import validate_email
+
+from .models import User
 
 
 class EmailSignUpForm(UserCreationForm):
-    def clean_username(self):
-        email = super().clean_username().lower()
-        validate_email(email)
-        return email
+    class Meta:
+        model = User
+        fields = ("email",)
 
-    def save(self, commit=True):
-        self.instance.email = self.cleaned_data["username"]
-        return super().save(commit)
+    def clean_email(self):
+        return self.cleaned_data["email"].lower()
 
 
 class EmailLoginForm(AuthenticationForm):
